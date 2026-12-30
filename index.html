@@ -80,19 +80,39 @@ section{margin-top:96px}
 .cs h1{font:500 28px/1.2 Inter,sans-serif;letter-spacing:-.01em;color:var(--strong);margin:0;text-wrap:balance}
 .lede{margin:16px 0 0;font-size:17px;line-height:27px}
 .hero{width:min(780px,100% - 24px);margin:44px auto 0;padding:6px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.05)}
-.hero img{width:100%;height:auto;aspect-ratio:1400/1157;border-radius:9px;object-fit:cover}
+.hero img,.hero video{display:block;width:100%;height:auto;aspect-ratio:1400/1157;border-radius:9px;object-fit:cover}
 .shot{position:relative;left:50%;transform:translateX(-50%);width:min(780px,100vw - 24px);margin:44px 0 0;padding:6px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.05)}
 .shot img{width:100%;height:auto;border-radius:9px}
-.shot figcaption{font:400 12px/18px "DM Mono",monospace;color:var(--mute);padding:10px 6px 4px}
 .clip{margin:16px 30px 4px 0;padding:6px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 6px 16px rgba(0,0,0,.05)}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:1152/720;border-radius:8px;background:#fff}
 .clip img{display:block;width:100%;height:auto;border-radius:8px}
-.clip figcaption{font:400 12px/18px "DM Mono",monospace;color:var(--mute);padding:10px 6px 4px}
-.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:44px 0 0;padding:20px 0;border-block:1px solid var(--line)}
+.clip .tradeoff,.shot .tradeoff{margin:0;padding:14px 12px 10px;background:none;border-radius:0;box-shadow:none;font-size:13px;line-height:20px}
+.wide .clip{position:relative;left:calc(50% - 15px);transform:translateX(-50%);width:min(672px,100vw - 24px);margin:28px 0 36px;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.05)}
+.wide .clip img,.wide .clip video{border-radius:9px}
+.wide .shot{width:min(672px,100vw - 24px)}
+.wide section .shot{margin:16px 0 28px}
+.wide .hero{width:min(900px,100% - 24px)}
+.wide .hero img,.wide .hero video{aspect-ratio:1060/756}
+@media (min-width:700px){.wide .hero img,.wide .hero video{aspect-ratio:16/10}.phones .dec .clip img{aspect-ratio:16/10;object-fit:contain;background:#60ACFD}}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:44px 0 0;padding:0 0 20px;border-bottom:1px solid var(--line)}
 .meta dt{font:400 12px/16px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .meta dd{margin:0;color:var(--ink);font-size:15px;line-height:22px}
+.meta.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:0 0 28px;border-bottom:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.stats dd{margin:0 0 4px;font:500 28px/1.2 Inter,sans-serif;letter-spacing:-.01em;color:var(--strong)}
+.stats dt{font-size:15px;line-height:22px}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tradeoff:has(svg){display:flex;gap:12px;align-items:flex-start}
+.tradeoff svg{width:18px;height:18px;margin-top:3px;flex:none;stroke:var(--accent,#60ACFD);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tradeoff{display:block;margin:14px 30px 0 0;padding:14px 16px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);font-size:15px;line-height:23px}
+.cs section p>.tradeoff{margin:0}
+.tradeoff b{font-weight:500;color:var(--ink)}
+.steps.dec li{margin-bottom:28px}
 .cs section{margin-top:52px}
 .cs section p{margin:0 0 14px}
+.cs section .label{font:600 18px/26px Inter,system-ui,sans-serif;letter-spacing:-.005em;text-transform:none;color:var(--strong);margin:0 0 12px}
+.cs section~section{margin-top:96px}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{position:relative;padding:0 0 0 30px;margin:0 0 16px}
 .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;font:400 13px/24px "DM Mono",monospace;color:var(--mute)}
@@ -107,7 +127,7 @@ section{margin-top:96px}
 .pager .nx{text-align:right}
 .view{animation:in .35s ease both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-.hero img,.shot img,.clip img,.clip video{cursor:zoom-in}
+.hero img,.hero video,.shot img,.clip img,.clip video{cursor:zoom-in}
 .lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px);background:rgba(28,26,24,.88);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;cursor:zoom-out}
 .lb.open{opacity:1;visibility:visible}
 .lb img,.lb video{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
@@ -126,6 +146,7 @@ section{margin-top:96px}
   .exp li{grid-template-columns:1fr;gap:2px}
   .meta{grid-template-columns:1fr 1fr}
   .cs h1{font-size:24px}
+  .stats,.stats.two{grid-template-columns:1fr;gap:16px}
 }
 </style>
 </head>
@@ -135,78 +156,117 @@ section{margin-top:96px}
 
 <script>
 {
+const NOTE_ICON = {
+  image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 17 5-4 3 2.500 4-4 4.500 4"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+  board:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 15.500V12M12 15.500V8.500M16 15.500v-5"/>',
+  layers:'<path d="m12 4 8.500 4.500L12 13 3.500 8.500 12 4ZM4 13l8 4.250L20 13"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  keys:'<path d="M12 3.500v17M3.500 12h17"/><circle cx="12" cy="12" r="8.500"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+  spark:'<path d="M11 4c.9 5 3 7.100 8 8-5 .9-7.100 3-8 8-.9-5-3-7.100-8-8 5-.9 7.100-3 8-8ZM19 2.500v4M17 4.500h4"/>'
+};
+const note = (icon, text) => `<svg viewBox="0 0 24 24" aria-hidden="true">${NOTE_ICON[icon]}</svg><span>${text}</span>`;
 const CS = [
   {
-    id:'whimsical', img:'img/whimsical-hero2.webp', co:'Whimsical', logo:'img/whimsical-logo.svg',
-    title:'Designing for the infinite canvas', stepsLabel:'Example projects I led',
+    id:'whimsical', wide:true, accent:'#8B5CF6', img:'img/whimsical-hero2.webp', co:'Whimsical', logo:'img/whimsical-logo.svg',
+    title:'Designing for the infinite canvas',
     lede:'Four years shaping Whimsical’s canvas, docs and project tooling in a fast-moving, founder-led team, turning shifting priorities into highly polished, user-centered features.',
     meta:[['Role','Staff Designer'],['Years','2022 – 2026'],['Scope','Canvas, docs, projects']],
     problem:['Whimsical had grown from flowcharts into docs and project management. The challenge was growing profitability in a product many users did not see as vital to their day-to-day work.'],
-    steps:[
-      ['Connector polish.','Connectors hold every diagram together. We identified common user issues and explored multiple solutions to make connectors easy to use while staying powerful for advanced use cases.'],
-      ['Dedicated Inbox.','One place for mentions, comments and updates, so teams can keep up with work across every file.', {img:'img/whimsical-inbox-zero2.webp', label:'Illustrated inbox zero states: an empty inbox with the message You have 0 unread notifications, stretch your legs and calm your mind, plus five smaller variations', caption:'Bespoke illustrated empty states, embodying our “calm notifications” principle'}],
-      ['Custom Colors.','A long-debated question: should people pick colors outside of team themes? I advocated for it and shaped how custom colors work, optimizing for people who frequently said, “I just need one or two more colors sometimes.”'],
-      ['Reverse Trial.','Experimented in the funnel to grow paid plan sales and retain users long-term.'],
-      ['Dark Mode.','My final project: dark mode across canvas, docs and projects. I used AI to expand our hand-picked color ramps into ramps balanced in luminosity, so Whimsical could offer themes that were programmatic and flexible.', {video:'img/whimsical-darkmode.mp4', poster:'img/whimsical-darkmode-poster.webp', ratio:'2000/794', label:'Whimsical board switching from light to dark mode, showing the balanced color ramps', caption:'Mocking up most of the app’s surfaces was pivotal to validating the color ramps and exposing gaps in the system'}]
+    decisionsLabel:'Challenges and decisions',
+    decisions:[
+      ['Fixing connectors at the root.','Connectors hold every diagram together, but they were a steady source of support tickets. They were hard to edit, and it wasn’t always clear what was connected or aligned. With my product counterpart, I framed this as three separate problems, and we agreed with leadership to solve the biggest one first.',note('search','Tickets dropped for a while, then similar issues came back. Details that first seemed cosmetic turned out to be essential, so we prioritized the other two problems next.')],
+      ['Custom colors without losing speed.','Whimsical limits colors on purpose, because fewer choices keep people fast. But customers kept telling us, “I just need one or two more colors sometimes,” often to give parts of a diagram meaning. When another designer took on the final design, I made the case for adding colors right on the board instead of inside a theme.',note('board','On the board, people can judge a color in context, and it won’t change when someone switches themes. Our CEO backed the approach and the team went with it.')],
+      ['Testing a reverse trial.','We gave new workspaces premium features up front, betting that people who had felt the full product would be more likely to pay for it. I supported the design of the onboarding, in-app indicators, emails and upgrade paths.',note('search','Fewer workspaces upgraded, but those that did chose <b>annual plans 2x as often.</b> We paused the trial and moved on to early-upgrade discounts for everyone.')],
+      ['Dark mode as a system.','I overhauled our color tokens to bring dark mode to canvas, docs and projects. I used AI to expand our hand-picked color ramps into ramps balanced in luminosity, so Whimsical could offer themes that were programmatic and flexible.','', {video:'img/whimsical-darkmode.mp4', poster:'img/whimsical-darkmode-poster.webp', ratio:'2000/794', label:'Whimsical board switching from light to dark mode, showing the balanced color ramps', icon:'layers', caption:'Mocking up most of the app’s surfaces was pivotal to validating the color ramps and exposing gaps in the system'}],
+      ['A calmer inbox.','One place for mentions, comments and updates, so teams can keep up with work across every file.','', {img:'img/whimsical-inbox-zero2.webp', label:'Illustrated inbox zero states: an empty inbox with the message You have 0 unread notifications, stretch your legs and calm your mind, plus five smaller variations', caption:'I designed bespoke illustrations for the empty states, embodying our “calm notifications” principle'}]
     ],
-    outcome:['Users consistently praised the improvements we shipped. Revenue was a much harder problem, and many of our big bets fell short of their goals.']
+    stepsLabel:'How we worked',
+    steps:[
+      ['Close to users.','Co-led interviews that uncovered gaps in our onboarding and positioning, leading to quick improvements and longer-term strategy shifts.'],
+      ['Framing with product.','Worked with my product counterpart to frame and reframe problems until they resonated with leadership and the wider team.'],
+      ['Shipping in phases.','Solved the biggest problem first, listened to what came back, then used that to decide what to do next.']
+    ],
+    outcome:['Users consistently praised the improvements we shipped. Revenue was a much harder problem, and many of our big bets fell short of their goals.','<span class="tradeoff">'+note('spark','<b>My biggest takeaway:</b> dig into what’s really going on for people first, and the form follows. The small details that make a tool feel like it was made for you are rarely just cosmetic.')+'</span>']
   },
   {
-    id:'chatterbug-app', img:'img/streams.webp', co:'Chatterbug', logo:'img/chatterbug.svg',
-    gallery:[['img/streams-design2.webp','Five app screens: a Start Here checklist for new users, live streams, videos grouped by topic, and XP earned from watching, quizzes and bookmarks','Nine months in: a solid learning product with high daily active use and a 4.8-star App Store rating']],
-    title:'A new language learning product, from scratch',
-    lede:'As Head of Design, I led a 3-person team to design a mobile-first experience built around short-form video and live language learning content.',
-    meta:[['Role','Head of Design'],['Years','2021 – 2022'],['Platform','iOS and Android (React)']],
-    problem:['Most learners on our tutor platform were at beginner levels, and they retained far worse than our intermediate and advanced learners. Leadership wanted to explore new ways to engage and retain learners at lower levels.'],
-    steps:[
-      ['Framing the bet.','Worked with leadership and curriculum teams to define the app experience and framework for learning.', {img:'img/streams-journey-map.webp', label:'Streams journey map for the November freemium launch: onboarding user flow with known problems', caption:'Using low-fidelity flows to discuss the user journey and priorities, so we could ship quickly'}],
-      ['Player-coach leadership.','Set up critique, research and handoff rituals for the design team, split and delegated work where it played to each designer’s strengths, and also took on core flows myself.'],
-      ['Research alongside shipping.','Ran iterative discovery and usability tests to learn what was and wasn’t working, while shipping the no-brainer features in parallel.', {img:'img/streams-research.webp', label:'Research readout slides: priorities, discovery experience user quotes, and a leveling up and progress summary', caption:'From research: even though users found the videos and content very engaging, they wanted more ways to level up and progress'}],
-      ['A user-centered roadmap.','Partnered with product on a roadmap grounded in what we learned from learners, and worked with leadership toward key deadlines for an initial funding round.']
+    id:'chatterbug-app', wide:true, phones:true, img:'img/streams.webp', heroVideo:{src:'img/streams-hero.mp4', poster:'img/streams-hero-poster.webp', label:'Three app screens. The center one plays two live lessons: learners answer an English verb quiz, then a Spanish true or false question, and see results and reactions as the host responds'}, co:'Chatterbug', logo:'img/chatterbug.svg',
+    gallery:[['img/streams-design2.webp','Five app screens: a Start Here checklist for new users, live streams, videos grouped by topic, and XP earned from watching, quizzes and bookmarks','9 months in: polished onboarding, live streams with bespoke quizzes, polls, reactions, chat and flashcards, and an ever-growing library with ongoing progress experiments','phone']],
+    title:'Launching a new way to learn languages',
+    lede:'As Head of Design, I took Chatterbug Streams from first scope to launch and beyond: a new mobile-first app for learning languages through live and short-form video.',
+    meta:[['Role','Head of Design'],['Team','4 designers in product and marketing'],['Years','2021 – 2022'],['Platform','iOS and Android (React)']],
+    stats:[['~100k','active users in the first six months'],['4.8','star rating in the App Store'],['0 → 1','from first scope to launch as Head of Design']],
+    problem:['Our tutor product was costly, time-consuming and intimidating for casual learners. Most people joined as beginners, and they retained far worse than intermediate and advanced learners.','Leadership wanted a new way in, starting with the idea of short-form video. I worked with our CEO and engineering team to turn that into a beta, aiming to launch in about six weeks.'],
+    decisionsLabel:'Challenges and decisions',
+    decisions:[
+      ['Make live feel live.','Talking to users showed us that live streams were what set the app apart, but they can easily feel one-sided, and there wasn’t always a live lesson available. We designed multiple features to help learners feel involved anytime they’re in a lesson, including reactions, quizzes, polls and chat.','<svg viewBox="0 0 24 24" role="img" aria-label="Live"><circle cx="12" cy="12" r="2"/><path d="M8.1 15.9a5.5 5.5 0 0 1 0-7.8M15.9 8.1a5.5 5.5 0 0 1 0 7.8M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span>Live needs people. Chat had to be moderated, and midday streams missed anyone at work. While the operations team worked on scheduling, we worked on features to boost interactivity and create enthusiasm for upcoming live streams.</span>'],
+      ['Themes over a fixed curriculum.','Many videos spanned several levels and didn’t fit our linear curriculum. I pushed to organize them around interesting topics and themes, so learners could follow their interests and one video could live in several places. Our Chief Learning Officer championed the idea.','<svg viewBox="0 0 24 24" role="img" aria-label="Research insight"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>We gave up the clarity of a single path, which made it harder to show people they were getting somewhere. That became apparent quickly: as the novelty of live lessons wore off, learners couldn’t feel themselves progressing.</span>', {img:'img/streams-live-themes.webp', label:'Two app screens: a live stream with floating emoji reactions, and a Cooking and Food theme with a progress bar and a list of videos', caption:'Food and culture topics were the most popular streams on the platform'}],
+      ['Progress that fits uneven skills.','A learner might be A2 in grammar and A1 in vocabulary, so one level or one path never quite fits. With a product designer on my team, we experimented with different onboarding and progression techniques to improve retention, including a starter checklist, a daily goal and XP earned from whatever each person chose to do.','', {img:'img/streams-progress.webp', label:'Two app screens: a completed Start Here checklist with a celebration message, and a Total XP page with a daily goal and a breakdown by activity', caption:'Mockups of experiments with daily XP goals and onboarding tasks'}]
     ],
-    outcome:['A language learning tool people loved, with a higher daily active rate than our main tutor product.']
+    stepsLabel:'How we worked',
+    steps:[
+      ['Scoping with leadership.','Partnered with the leadership, curriculum and engineering teams to define the experience and learning framework, then worked with product on a roadmap toward an initial funding round.', {img:'img/streams-journey-map.webp', label:'Streams journey map for the November freemium launch: onboarding user flow with known problems'}],
+      ['Research alongside shipping.','Ran iterative discovery and usability tests to learn what was and wasn’t working, while shipping the no-brainer features in parallel.', {img:'img/streams-research.webp', label:'Research readout slides: priorities, discovery experience user quotes, and a leveling up and progress summary', icon:'search', caption:'One round of research showed a shared sentiment across all learners: they were unsure they were making progress'}],
+      ['Player-coach leadership.','Set up critique, research and handoff rituals, delegated work to each designer’s strengths, and took on core flows myself.']
+    ],
+    outcome:['People loved the app, and much of the feedback praised not only how it looked, but how expansive, engaging and fresh it felt. It also surpassed the daily active rate of our main tutor product.','<span class="tradeoff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.9 5 3 7.100 8 8-5 .9-7.100 3-8 8-.9-5-3-7.100-8-8 5-.9 7.100-3 8-8ZM19 2.500v4M17 4.500h4"/></svg><span><b>My biggest takeaway:</b> ship early and consistently talk to users. Our biggest problems were more operational, like the number of live lessons available, and how learners progressed through the curriculum. Had the company received further funding, connecting Streams with our tutor product was next on the roadmap.</span></span>']
   },
   {
-    id:'advanced-courses', img:'img/course.webp', co:'Chatterbug', logo:'img/chatterbug.svg',
-    gallery:[['img/cb-comparison.webp','My Course page before and after the redesign, from a level-based progress map to a list of chosen topics with progress']],
+    id:'advanced-courses', wide:true, accent:'#F083AC', img:'img/course.webp', co:'Chatterbug', logo:'img/chatterbug.svg',
+    gallery:[['img/cb-comparison.webp','My Course page before and after the redesign, from a level-based progress map to a list of chosen topics with progress','My Course before and after: from a map of levels to a list of topics, each with its own progress']],
     title:'Advanced language learning',
     lede:'Taking Chatterbug beyond B2 with its first C1 and C2 courses, shaped around learner choice, and reimagining the full course journey so growing from beginner to advanced felt like one continuous path.',
     meta:[['Role','Senior Product Designer'],['Years','2020 – 2021'],['Platform','Web, iOS, Android']],
-    problem:['Our advanced learners were our most active, yet our curriculum stopped at B2, so they eventually ran out of road. To keep them growing, we focused on the DACH region and built professional-level C1 and C2 content so learning had no ceiling.'],
-    steps:[
-      ['Principles for learning.','Worked with our internal learning experts to define principles for how people learn at C1 and C2.'],
-      ['Courses built around agency.','Explored through mockups and prototypes how learners could choose their own path and see their progress.', {img:'img/c1-mapping.webp', label:'C1 course flow and wireframes: discovering topics, browsing units and tracking progress'}],
-      ['Product and curriculum together.','Partnered closely with engineering, marketing and curriculum teams to build iteratively and release new content over time.', {img:'img/c1-mobile2.webp', label:'Five mobile screens for C-level learning: a welcome to create your course, exploring topics, a topic detail, My Course with progress, and an upcoming live lesson', caption:'Analytics showed a new rise in mobile usage, so we optimized for mobile'}]
+    problem:['Our advanced learners were our most active, yet our curriculum stopped at B2, so they eventually ran out of road.','To keep them growing, we focused on the DACH region and built professional-level C1 and C2 content so learning had no ceiling.'],
+    decisionsLabel:'Challenges and decisions',
+    decisions:[
+      ['Choice over a set path.','By C1, learners have mastered the basics, so what they want to talk about matters more than what comes next. I explored through mockups and prototypes how they could discover topics, build their own course and still see their progress.','', {icon:'layers', caption:'Mapping the flow from discovering a topic to tracking progress', img:'img/c1-mapping2.webp', label:'C1 course flow and wireframes: discovering topics, browsing units and tracking progress'}],
+      ['One course page for every level.','The old page showed progress as a map of levels, which didn’t suit learners choosing their own topics. I redesigned My Course as a simple list of topics with progress on each, so moving up to advanced feels like the same journey.',''],
+      ['Designing for the move to mobile.','Topics, courses and live lessons all had to work on a small screen, from picking a first topic to joining a tutor.','', {caption:'Analytics showed a new rise in mobile usage, so we optimized for mobile', img:'img/c1-mobile2.webp', label:'Five mobile screens for C-level learning: a welcome to create your course, exploring topics, a topic detail, My Course with progress, and an upcoming live lesson'}]
     ],
-    outcome:['A redesigned course experience with a seamless transition from lower to higher language levels.']
+    stepsLabel:'How we worked',
+    steps:[
+      ['Principles first.','Worked with our internal learning experts to define principles for how people learn at C1 and C2.'],
+      ['Product and curriculum together.','Partnered closely with engineering, marketing and curriculum teams to build iteratively and release new content over time.']
+    ],
+    outcome:['A redesigned course experience with a seamless transition from lower to higher language levels, and somewhere to go next for our most active learners.']
   },
   {
-    id:'field-tools', img:'img/flir.webp', co:'Tactile', logo:'img/tactile.svg',
-    gallery:[['img/milwaukee-both.webp','Milwaukee M12 infrared camera and M-Spector Flex inspection camera, showing their on-screen interfaces and button layouts']],
+    id:'field-tools', wide:true, accent:'#DB2B2B', pos:'50% 0', heroAlt:'An electrician pointing a Milwaukee infrared camera at an electrical panel, with a hot spot glowing on one breaker', img:'img/flir.webp', co:'Tactile', logo:'img/tactile.svg',
+    gallery:[['img/milwaukee-both.webp','Milwaukee M12 infrared camera and M-Spector Flex inspection camera, showing their on-screen interfaces and button layouts','The M12 Infrared Camera and M-Spector Flex, with their final screens and controls','keys']],
     title:'Milwaukee Tool: interfaces for handheld inspection tools',
     lede:'At Tactile, I designed the on-screen interfaces for two Milwaukee Tool products: the M12 102 x 77 Infrared Camera and the M12 M-Spector Flex inspection camera.',
     meta:[['Role','UX Designer'],['Client','Milwaukee Tool'],['Platform','Handheld device screens']],
-    problem:['Tradespeople in construction, electrical, HVAC and plumbing use these tools in cramped, dark and hard-to-reach places, often mid-job. The screens are small and low resolution, so every icon and transition had to be clear enough that anyone, whatever their background or level of education, could pick up the tool and use it. The controls had to build muscle memory too, with intuitive physical keypad and button layouts that handle many jobs and leave room to extend in the future.'],
-    steps:[
-      ['Infrared Camera.','For Milwaukee’s first thermal camera, kept iconography and on-screen helpers minimal and optimized for the infrared view. Every common task can be done without digging into menus or leaving the main view.', {video:'img/milwaukee-ir.mp4', poster:'img/milwaukee-ir-poster.webp', label:'Animation of the infrared camera interface, showing its layered on-screen elements'}],
-      ['M-Spector Flex.','For an inspection camera with a detachable screen, tuned layouts and icons to the display’s resolution and made capturing, viewing and adjusting images faster.'],
-      ['Motion with a purpose.','Added transitions and motion across both tools to make navigation easier to follow and reduce user error.']
+    problem:['Tradespeople in construction, electrical, HVAC and plumbing use these tools in cramped, dark and hard-to-reach places, often mid-job.','The screens are small and low resolution, so every icon and transition had to be clear enough that anyone, whatever their background or level of education, could pick up the tool and use it.'],
+    decisionsLabel:'Challenges and decisions',
+    decisions:[
+      ['Keep the thermal view clear.','For Milwaukee’s first thermal camera, I kept iconography and on-screen helpers minimal and optimized for the infrared view. Every common task can be done without digging into menus or leaving the main view.','', {video:'img/milwaukee-ir.mp4', poster:'img/milwaukee-ir-poster.webp', label:'Animation of the infrared camera interface, showing its layered on-screen elements', icon:'layers', caption:'The interface in layers: thermal view, color palettes, markers and saving'}],
+      ['Controls that build muscle memory.','People need to work these tools without thinking about them, so the physical keypad matters as much as the screen.',note('keys','The button layouts had to handle many jobs now and still leave room to extend functionality in the future.')],
+      ['Faster capture on a detachable screen.','For the M-Spector Flex, I tuned layouts and icons to the display’s resolution and made capturing, viewing and adjusting images faster.',''],
+      ['Motion with a purpose.','I added transitions and motion across both tools to make navigation easier to follow and reduce user error.','']
     ],
     outcome:['Two tools with interfaces that stay out of the way, so tradespeople can focus on the job in front of them. Built to be used for years, the design is classic and durable, made to stand the test of time alongside the hardware.']
   },
   {
-    id:'hestan-cue', img:'img/hestan.webp', co:'Tactile', logo:'img/tactile.svg',
-    afterSteps:['img/hestan-concepts.webp','Concept screens for the Hestan Cue cooking experience, with power, temperature and timer controls','Concept generation for the main cooking experience: exploring power, temperature and timer controls.'],
-    title:'Hestan Cue: guided cooking with a smart pan', stepsLabel:'Design principles',
+    id:'hestan-cue', wide:true, accent:'#F26A3D', pos:'50% 100%', heroAlt:'A cook adding garlic and thyme to scallops in a Hestan Cue pan while the app shows the temperature, time left and next step', img:'img/hestan.webp', co:'Tactile', logo:'img/tactile.svg',
+    title:'Hestan Cue: guided cooking with a smart pan',
     lede:'Designing the app experience for Hestan Cue, a connected pan and induction burner that guides home cooks through recipes step by step.',
-    meta:[['Role','UX Designer'],['Years','2012 – 2016'],['Platform','iOS, hardware']],
-    problem:['Home cooks often fail on technique, not recipes: heat too high, timing off. Hestan Cue could control temperature automatically, but only if the app kept cooks in sync with the pan while their hands were busy.'],
-    steps:[
-      ['Hands-busy interaction.','Large type, video cues and minimal tapping so the screen reads from across the counter.'],
-      ['App and burner in sync.','Steps that advance with the cooking, with the burner adjusting heat as the recipe moves on.'],
-      ['Confidence through technique.','Short video moments that show what "done" looks like, so cooks learn as they go.']
+    meta:[['Role','UX Designer'],['Team','2 designers'],['Years','2012 – 2016'],['Platform','iOS, hardware']],
+    problem:['Home cooks often fail on technique, not recipes: heat too high, timing off. Hestan Cue could control temperature automatically, but people saw it as complex and best suited to specialty meals.','To feel right for everyday cooking, the app had to keep cooks in sync with the pan while their hands were busy.'],
+    decisionsLabel:'Challenges and decisions',
+    decisions:[
+      ['Focus on now and next.','A recipe is a lot to hold in your head. We centered each screen on the current step, with a peek-ahead preview of the next one and a progress bar showing where you are in the recipe.',''],
+      ['Designed for busy hands.','Large type, video cues and minimal tapping make the screen readable from across the counter. We also worked out a gesture and swipe strategy that holds up while cooking, and short videos show what “done” looks like so cooks learn as they go.',''],
+      ['App and burner in sync.','Steps advance with the cooking, and the burner adjusts heat as the recipe moves on. Cooks can also skip the recipe and set the temperature themselves.',note('link','The hardware connection could be finicky, and none of this works if the pan, burner and app lose each other. I designed for connectivity and troubleshooting scenarios as carefully as the cooking itself.'), {img:'img/hestan-concepts.webp', label:'Concept screens for the Hestan Cue cooking experience, with power, temperature and timer controls', caption:'Concept generation for the main cooking experience: exploring power, temperature and timer controls'}]
     ],
-    outcome:['A redesigned app that made Hestan Cue feel approachable for everyday cooking, not just special meals. A peek-ahead preview of the next step and a recipe progress bar keep cooks oriented, so even complex meals feel effortless, with hardware and software working as one product.']
+    stepsLabel:'How we worked',
+    steps:[
+      ['Cooking with the prototype.','Observed cooking sessions and cooked with a prototype ourselves to find where people got stuck.'],
+      ['Refining with a chef.','Reviewed visual designs with Hestan’s Chief Chef to refine the experience.'],
+      ['Working within the hardware.','Worked alongside the development team to understand the constraints and recommend ways to improve the experience.']
+    ],
+    outcome:['A redesigned app that made Hestan Cue feel approachable for everyday cooking, not just special meals, with hardware and software working as one product.']
   }
 ];
 
@@ -275,23 +335,28 @@ const home = () => `
 ${contact}
 </div>`;
 
+const capt = text => text?`<figcaption class="tradeoff">${text}.</figcaption>`:'';
+const clip = m => m?`<figure class="clip">${m.video?`<video src="${m.video}" poster="${m.poster}" aria-label="${m.label}"${m.ratio?` style="aspect-ratio:${m.ratio}"`:''} autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${m.img}" alt="${m.label}" loading="lazy">`}${capt(m.caption)}</figure>`:'';
 const study = c => {
   const i = CS.indexOf(c), prev = CS[(i+CS.length-1)%CS.length], next = CS[(i+1)%CS.length];
-  return `<div class="view cs">
+  const gallery = (c.gallery||[]).map(([src,alt,cap])=>`<figure class="shot"><img src="${src}" alt="${alt}" loading="lazy">${capt(cap)}</figure>`).join('');
+  return `<div class="view cs${c.wide?' wide':''}${c.phones?' phones':''}"${c.accent?` style="--accent:${c.accent}"`:''}>
   <div class="col">
     <a class="back" href="#work">← Back to Home</a>
     <p class="co"><img class="logo" src="${c.logo}" alt="">${c.co}</p>
     <h1>${c.title}</h1>
     <p class="lede">${c.lede}</p>
   </div>
-  <div class="hero"><img src="${c.img}" alt="${c.co}: ${c.title}"></div>
+  <div class="hero">${c.heroVideo?`<video src="${c.heroVideo.src}" poster="${c.heroVideo.poster}" aria-label="${c.heroVideo.label}" autoplay muted loop playsinline preload="auto"></video>`:`<img src="${c.img}" alt="${c.heroAlt||`${c.co}: ${c.title}`}"${c.pos?` style="object-position:${c.pos}"`:''}>`}</div>
   <div class="col">
-    <dl class="meta">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <dl class="meta${c.meta.length===4?' four':''}">${c.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${c.stats?`<dl class="stats${c.stats.length===2?' two':''}">${c.stats.map(([v,k])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}
     <section><p class="label">Problem</p>${c.problem.map(p=>`<p>${p}</p>`).join('')}</section>
-    <section><p class="label">${c.stepsLabel||'Approach'}</p><ol class="steps">${c.steps.map(([b,t,m])=>`<li><b>${b}</b> ${t}${m?`<figure class="clip">${m.video?`<video src="${m.video}" poster="${m.poster}" aria-label="${m.label}"${m.ratio?` style="aspect-ratio:${m.ratio}"`:''} autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${m.img}" alt="${m.label}" loading="lazy">`}${m.caption?`<figcaption>${m.caption}</figcaption>`:''}</figure>`:''}</li>`).join('')}</ol></section>
-    ${c.afterSteps?`<figure class="shot"><img src="${c.afterSteps[0]}" alt="${c.afterSteps[1]}" loading="lazy"><figcaption>${c.afterSteps[2]}</figcaption></figure>`:''}
-    <section><p class="label">Outcome</p>${c.outcome.map(p=>`<p>${p}</p>`).join('')}</section>
-    ${(c.gallery||[]).map(([src,alt,cap])=>`<figure class="shot"><img src="${src}" alt="${alt}" loading="lazy">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`).join('')}
+    ${c.decisions?`<section><p class="label">${c.decisionsLabel}</p><ol class="steps dec">${c.decisions.map(([b,t,k,m])=>`<li><b>${b}</b> ${t}${k?`<span class="tradeoff">${k}</span>`:''}${clip(m)}</li>`).join('')}</ol></section>`:''}
+    ${c.steps?`<section><p class="label">${c.stepsLabel||'Approach'}</p><ol class="steps">${c.steps.map(([b,t,m])=>`<li><b>${b}</b> ${t}${clip(m)}</li>`).join('')}</ol></section>`:''}
+    ${c.afterSteps?`<figure class="shot"><img src="${c.afterSteps[0]}" alt="${c.afterSteps[1]}" loading="lazy">${capt(c.afterSteps[2])}</figure>`:''}
+    <section><p class="label">Outcome</p>${c.wide?gallery:''}${c.outcome.map(p=>`<p>${p}</p>`).join('')}</section>
+    ${c.wide?'':gallery}
     <nav class="pager">
       <a href="#${prev.id}"><span>← Previous</span><b><strong>${prev.co}:</strong> ${prev.title}</b></a>
       <a class="nx" href="#${next.id}"><span>Next →</span><b><strong>${next.co}:</strong> ${next.title}</b></a>
@@ -403,7 +468,7 @@ let lbFrom = null;
 const lbVid = lb.querySelector('video');
 const lbClose = () => { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load(); lb.classList.remove('open','zoomed'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lbFrom){ lbFrom.focus?.(); lbFrom=null; } };
 app.addEventListener('click', e => {
-  const im = e.target.closest('.hero img, .shot img, .clip img, .clip video'); if(!im) return;
+  const im = e.target.closest('.hero img, .hero video, .shot img, .clip img, .clip video'); if(!im) return;
   lbFrom = im;
   if(im.tagName==='VIDEO'){ lbImg.hidden=true; lbVid.hidden=false; lb.classList.remove('can-zoom'); lbVid.src = im.currentSrc || im.src; lbVid.setAttribute('aria-label', im.getAttribute('aria-label')||''); lbVid.play().catch(()=>{}); }
   else { lbVid.hidden=true; lbImg.hidden=false; lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt; }
